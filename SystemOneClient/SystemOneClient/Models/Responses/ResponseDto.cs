@@ -1,6 +1,6 @@
 ﻿namespace SystemOneClient.Models.Responses
 {
-    internal class ResponseDto
+    public class ResponseDto
     {
     }
 }

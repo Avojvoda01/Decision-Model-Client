@@ -9,6 +9,7 @@
   <ItemGroup>
     <Folder Include="Config\" />
     <Folder Include="Models\DTOs\" />
+    <Folder Include="Exceptions\" />
   </ItemGroup>
 
   <ItemGroup>
