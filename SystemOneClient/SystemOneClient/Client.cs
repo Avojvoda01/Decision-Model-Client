@@ -1,16 +1,28 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Reflection;
-using SystemOneClient.Models.Requests;
-using System.Text;
-
-namespace SystemOneClient
+﻿namespace SystemOneClient
 {
-    public class Client
+    public class Client : IDisposable
     {
+        HttpClient _client;
+        bool _ownsClient;
 
-        
 
-        
+        Client()
+        {
+            _client = new HttpClient();
+            _ownsClient = true;
+        }
+
+        Client(HttpClient client)
+        {
+            _client = client;
+            _ownsClient = false;
+        }
+
+
+
+        public void Dispose()
+        {
+            if (_ownsClient) { _client.Dispose(); }
+        }
     }
 }

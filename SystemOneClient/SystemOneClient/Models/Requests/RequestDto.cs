@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace SystemOneClient.Models.Requests
+﻿namespace SystemOneClient.Models.Requests
 {
     internal class RequestDto
     {

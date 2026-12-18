@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Net.Http.Headers;
-using System.Text;
-
-namespace SystemOneClient.Models.Requests
+﻿namespace SystemOneClient.Models.Requests
 {
     internal class RequestHeader
     {
