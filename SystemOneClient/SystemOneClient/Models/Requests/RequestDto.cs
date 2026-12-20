@@ -2,7 +2,7 @@
 {
     public class RequestDto
     {
-        RequestHeader _header;
-        RequestBody _body;
+        public RequestHeader header;
+        public RequestBody body;
     }
 }
