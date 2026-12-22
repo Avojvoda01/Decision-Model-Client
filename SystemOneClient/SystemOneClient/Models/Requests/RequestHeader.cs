@@ -1,13 +1,31 @@
-﻿namespace SystemOneClient.Models.Requests
+﻿using SystemOneClient.Exceptions;
+
+namespace SystemOneClient.Models.Requests
 {
-    internal class RequestHeader
+    public class RequestHeader
     {
 
+        public Dictionary<string, string> Headers = new Dictionary<string, string>();
 
-        internal void Add(HttpClient client, string headerKey, string headerValue)
+        public void Add(string headerKey, string headerValue)
         {
-            client.DefaultRequestHeaders.Add(headerKey, headerValue);
+            if(headerKey == null)
+            {
+                throw new HeaderKeyNotNullException("Header Key cannot be null"); 
+            }
+
+            if(headerValue == null)
+            {
+                throw new HeaderValueNotNullException("Header Value cannot be null");
+            }
+
+            Headers.Add(headerKey, headerValue);
         }
-        
+
+        public void Add(Dictionary<string, string> headers)
+        {
+            Headers = headers;
+        }
+
     }
 }
