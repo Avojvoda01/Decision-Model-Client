@@ -15,5 +15,9 @@ namespace SystemOneClient.Models.DTOs
         [JsonPropertyName("instructions")]
         string Instructions { get; set; }
 
+
+        [JsonPropertyName("criteria")]
+        public Dictionary<string, string> Criteria; 
+
     }
 }

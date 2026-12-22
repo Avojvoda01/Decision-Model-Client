@@ -7,7 +7,7 @@ namespace SystemOneClient.Models.Requests
 
         public Dictionary<string, string> Headers = new Dictionary<string, string>();
 
-        internal void Add(string headerKey, string headerValue)
+        public void Add(string headerKey, string headerValue)
         {
             if(headerKey == null)
             {
@@ -22,7 +22,7 @@ namespace SystemOneClient.Models.Requests
             Headers.Add(headerKey, headerValue);
         }
 
-        internal void Add(HttpClient client, Dictionary<string, string> headers)
+        public void Add(Dictionary<string, string> headers)
         {
             Headers = headers;
         }

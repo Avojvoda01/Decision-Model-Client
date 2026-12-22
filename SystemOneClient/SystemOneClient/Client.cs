@@ -13,10 +13,6 @@ namespace SystemOneClient
         private bool _ownsClient;
         private string _apiKey;
 
-        internal RequestBody Body = new RequestBody();
-        internal RequestHeader Header = new RequestHeader();
-
-
         /// <summary>
         /// 
         /// </summary>
@@ -39,10 +35,21 @@ namespace SystemOneClient
             }
         }
 
-        public async Task<ResponseDto> SendRequestAsync(RequestDto request) {
+        public async Task<ResponseDto> SendRequestAsync(Request request) {
             try
             {
-                Header = request.header;
+                var header = request.Header;
+                var body = request.Body;
+
+                var requestMessage = new HttpRequestMessage(HttpMethod.Post, _endpoint);
+                
+
+                foreach (var headerLine in header.Headers)
+                {
+                    requestMessage.Headers.Add(headerLine.Key, headerLine.Value);
+                }
+
+                var response = await _client.SendAsync(requestMessage);
             }
             catch (HeaderKeyNotNullException)
             {
@@ -52,10 +59,19 @@ namespace SystemOneClient
             throw new NotImplementedException();
         }
 
-        //public void AddHeader(string key, string value)
-        //{
-        //    throw new NotImplementedException();
-        //}
+        public void AddDefaultHeader(string key, string value)
+        {
+            if(key == null)
+            {
+                throw new HeaderKeyNotNullException("Header Key cannot be null");
+            }
+
+            if(value == null)
+            {
+                throw new HeaderValueNotNullException("Header Value cannot be null");
+            }
+            _client.DefaultRequestHeaders.Add(key, value);
+        }
 
         //public void AddHeader(Dictionary<string, string> headers)
         //{
@@ -66,12 +82,5 @@ namespace SystemOneClient
         {
             if (_ownsClient) { _client.Dispose(); }
         }
-    }
-
-    public class RequestBody
-    {
-        private string? Model { get; set; }
-        private string State { get; set; }
-        private Question Questions { get; set; }
     }
 }
